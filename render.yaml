@@ -1,0 +1,12 @@
+# Relé de multijugador de TRON en Render (plan gratuito). Render → New → Blueprint → elige tu repositorio.
+services:
+  - type: web
+    name: tron-relay
+    runtime: python
+    plan: free
+    buildCommand: "echo sin dependencias"
+    startCommand: "python server/mp_relay.py"
+    healthCheckPath: /
+    envVars:
+      - key: MP_ORIGINS
+        value: "*"
